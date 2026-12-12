@@ -1,0 +1,271 @@
+/* Hibiscus: one motif (the five-petal flower), one accent, two faces. */
+:root {
+  --hibiscus: #a4123f;
+  --hibiscus-dark: #7d0d30;
+  --blush: #fbe4ea;
+  --blush-deep: #f6cfd9;
+  --leaf: #1f4d3a;
+  --ground: #fffaf8;
+  --ink: #2b1418;
+  --muted: #6b4a51;
+
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "Work Sans", system-ui, sans-serif;
+
+  /* five type steps */
+  --s-mark: clamp(5rem, 24vw, 22rem);
+  --s-display: clamp(2.1rem, 5vw, 4.4rem);
+  --s-lg: clamp(1.4rem, 2.3vw, 2rem);
+  --s-md: 1.0625rem;
+  --s-sm: 0.875rem;
+
+  --m: clamp(16px, 3vw, 40px);          /* outer margin */
+  --gap: clamp(96px, 14vw, 200px);      /* between sections */
+  --petal: 50% 50% 50% 0;               /* the motif as a corner rule */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 var(--s-md)/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: -0.02em; line-height: 1.02; text-wrap: balance; }
+h1, h2 { font-size: var(--s-display); }
+h3 { font-size: var(--s-lg); }
+p { margin: 0; }
+a { color: inherit; }
+ul { list-style: none; margin: 0; padding: 0; }
+:focus-visible { outline: 3px solid var(--hibiscus); outline-offset: 3px; }
+::selection { background: var(--hibiscus); color: #fff; }
+
+/* Buttons: one shape (round), one fill. */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 28px;
+  border: 0; border-radius: 999px;
+  background: var(--hibiscus); color: #fff;
+  font: 600 var(--s-md)/1 var(--sans); text-decoration: none; cursor: pointer;
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.boton:hover { background: var(--hibiscus-dark); }
+.boton:active { transform: scale(.97); }
+.boton-claro { background: var(--blush-deep); color: var(--ink); }
+.boton-claro:hover { background: #f0bccb; }
+.boton-chico { min-height: 44px; padding: 0 20px; }
+
+/* Proposal notice */
+.aviso { background: var(--leaf); color: #fff; font-size: var(--s-sm); text-align: center; padding: 8px var(--m); }
+.aviso a { font-weight: 600; }
+
+/* Top bar */
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; gap: 24px;
+  padding: 10px var(--m); background: var(--ground);
+}
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 600 1.5rem/1 var(--serif); letter-spacing: -0.02em; }
+.marca-flor { width: 30px; height: 30px; fill: var(--hibiscus); transition: transform .6s var(--ease); }
+.marca:hover .marca-flor { transform: rotate(72deg); }
+.barra nav { margin-left: auto; }
+.barra nav ul { display: flex; gap: 28px; }
+.barra nav a { text-decoration: none; font-weight: 600; }
+.barra nav a:hover { color: var(--hibiscus); }
+@media (max-width: 760px) { .barra nav { display: none; } .barra .boton-chico { margin-left: auto; } }
+
+/* Hero: blush card with the giant flower, photo in a petal beside it */
+.hero {
+  display: grid; gap: 12px;
+  padding: 0 var(--m);
+  grid-template-columns: 1fr;
+}
+.hero-foto { order: -1; }
+.fundido { position: relative; margin: 0; aspect-ratio: 4 / 5; max-height: 36svh; width: 100%; border-radius: var(--petal); overflow: hidden; background: var(--blush); }
+.fundido img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s ease; }
+.fundido img:first-child { opacity: 1; }
+.fundido.listo img { opacity: 0; }
+.fundido.listo img.activa { opacity: 1; }
+.hero-texto {
+  position: relative; overflow: hidden;
+  background: var(--blush);
+  padding: 36px 20px 0;
+  display: flex; flex-direction: column; gap: 28px;
+}
+.hero h1 { font-size: clamp(1.5rem, 6.2vw, 2.6rem); }
+.bajada { font-size: clamp(1.0625rem, 1.5vw, 1.3rem); max-width: 34ch; }
+.acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+.datos { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 12px 32px; margin: 0; }
+.datos dt { font-size: var(--s-sm); color: var(--muted); }
+.datos dd { margin: 0; font: 600 var(--s-lg)/1.1 var(--serif); }
+.datos dd span { display: block; font: 400 var(--s-sm)/1.4 var(--sans); color: var(--ink); margin-top: 4px; }
+.hero-flor { width: 78%; height: auto; aspect-ratio: 1; fill: var(--hibiscus); margin: auto -24% -30% auto; flex-shrink: 0; }
+@media (max-width: 520px) { .datos { grid-template-columns: 1fr 1fr; } }
+
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 7fr 5fr; min-height: calc(100svh - 110px); }
+  .hero h1 { font-size: clamp(2rem, 3.8vw, 4.2rem); }
+  .hero-foto { order: 0; }
+  .fundido { position: sticky; top: 72px; height: calc(100svh - 120px); max-height: none; aspect-ratio: auto; border-radius: 50% 50% 50% 0 / 40% 40% 40% 0; }
+  .hero-texto { padding: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 64px) 0; justify-content: flex-start; }
+  .hero-flor { width: 64%; margin-bottom: -22%; }
+}
+
+/* Sections */
+.seccion { padding: var(--gap) var(--m) 0; }
+.cabeza { display: grid; gap: 20px; max-width: 1200px; }
+.cabeza p { max-width: 52ch; }
+@media (min-width: 900px) {
+  .cabeza { grid-template-columns: 1fr 1fr; align-items: end; gap: 40px; }
+}
+
+/* Carta: tabs + two-column menu with petal bullets */
+.pestanas { display: flex; flex-wrap: wrap; gap: 8px; margin: 48px 0 0; position: sticky; top: 64px; z-index: 5; background: var(--ground); padding: 8px 0; }
+.pestanas button {
+  font: 600 var(--s-md)/1 var(--sans); color: var(--ink);
+  min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px;
+  background: var(--blush); cursor: pointer; transition: background-color .2s, transform .2s var(--ease);
+}
+.pestanas button:hover { background: var(--blush-deep); }
+.pestanas button:active { transform: scale(.97); }
+.pestanas button[aria-selected="true"] { background: var(--hibiscus); color: #fff; }
+.panel { padding-top: 40px; }
+.panel[hidden] { display: none; }
+.panel h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 36px; }
+.panel h3 span { font: 400 var(--s-md)/1.2 var(--sans); color: var(--muted); }
+.platos { display: grid; gap: 32px 64px; }
+@media (min-width: 900px) { .platos { grid-template-columns: 1fr 1fr; } }
+.platos li { position: relative; padding-left: 40px; }
+.platos li::before {
+  content: ""; position: absolute; left: 0; top: 4px; width: 20px; height: 20px;
+  background: var(--hibiscus); border-radius: var(--petal);
+}
+.platos li p:first-child { display: flex; justify-content: space-between; gap: 16px; font-size: 1.125rem; }
+.platos li p:first-child span { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.platos li p + p { color: var(--muted); max-width: 44ch; margin-top: 4px; }
+
+/* Delicatessen: square photo in a petal, catalogue beside it */
+.deli { display: grid; gap: 40px; align-items: start; }
+.deli-foto { max-width: 560px; }
+.deli-foto img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--petal); }
+.deli-texto { display: grid; gap: 24px; }
+.catalogo li {
+  display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center;
+  padding: 18px 0;
+}
+.catalogo p b { display: block; font-size: 1.125rem; }
+.catalogo p span { color: var(--muted); }
+.catalogo strong { font-variant-numeric: tabular-nums; grid-column: 2; grid-row: 1; justify-self: end; }
+.encargar {
+  grid-column: 2; grid-row: 2; justify-self: end;
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px;
+  border-radius: 999px; background: var(--leaf); color: #fff; font-weight: 600; text-decoration: none;
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.encargar:hover { background: #163a2b; }
+.encargar:active { transform: scale(.96); }
+.catalogo li p { grid-row: 1 / span 2; }
+.nota { color: var(--muted); font-size: var(--s-sm); }
+@media (min-width: 900px) {
+  .deli { grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
+  .deli-foto { position: sticky; top: 96px; }
+}
+
+/* Terraza: wall of tiles */
+.terraza .boton { justify-self: start; }
+.mosaico { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 56px; }
+@media (min-width: 900px) { .mosaico { grid-template-columns: repeat(4, 1fr); } }
+.tile { position: relative; aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; }
+.tile .palabra { font: 600 clamp(1.5rem, 3.6vw, 3.2rem)/1 var(--serif); letter-spacing: -0.03em; }
+.tile .pie { position: absolute; left: 12px; right: 12px; bottom: 14px; text-align: center; font-size: var(--s-sm); }
+.tile svg { width: 55%; aspect-ratio: 1; fill: currentColor; }
+.tile.foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.tile.foto:hover img { transform: scale(1.04); }
+.t1 { background: var(--hibiscus); color: #fff; }
+.t2 { background: var(--blush); color: var(--hibiscus); }
+.t3 { background: var(--leaf); color: var(--blush); }
+.t4 { background: var(--blush-deep); color: var(--leaf); }
+
+/* Reserva: the coupon */
+.cupon {
+  display: grid; gap: 32px;
+  background: var(--hibiscus); color: #fff;
+  padding: 40px 24px;
+  max-width: 1200px; margin: 0 auto;
+}
+.cupon h2 { color: #fff; }
+.cupon-izq { display: grid; gap: 20px; align-content: start; }
+.mensaje { background: var(--hibiscus-dark); padding: 20px; display: grid; gap: 8px; }
+.mensaje span { font-size: var(--s-sm); }
+.mensaje output { font-family: var(--serif); font-size: 1.125rem; line-height: 1.4; }
+.cupon-der { display: grid; gap: 8px; }
+.cupon label, .cupon legend { font-weight: 600; }
+.cupon input:not([type="radio"]), .cupon select {
+  width: 100%; min-height: 54px; padding: 0 16px; margin-bottom: 12px;
+  border: 2px solid transparent; border-radius: 0;
+  background: #fff; color: var(--ink); font: 400 var(--s-md)/1 var(--sans);
+}
+.cupon input:focus-visible, .cupon select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.cupon [aria-invalid="true"] { border-color: var(--ink); }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cupon fieldset { border: 0; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.cupon legend { margin-bottom: 8px; }
+.opcion { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px 0 14px; background: var(--hibiscus-dark); border-radius: 999px; cursor: pointer; }
+.opcion input { width: 20px; height: 20px; accent-color: #fff; margin: 0; }
+.opcion:has(input:checked) { background: #fff; color: var(--hibiscus); }
+.error { min-height: 1.5em; font-weight: 600; }
+.enviar { width: 100%; min-height: 58px; background: var(--ink); }
+.enviar:hover { background: #000; }
+@media (min-width: 900px) {
+  .cupon {
+    grid-template-columns: 46fr 54fr; gap: 0; padding: 0;
+    /* taste-skill-ignore: the gradients are only a mask that cuts the coupon's two notches, nothing is painted */
+    -webkit-mask: radial-gradient(circle 18px at 46% 0, transparent 17.5px, #000 18px) top / 100% 51% no-repeat,
+                  radial-gradient(circle 18px at 46% 100%, transparent 17.5px, #000 18px) bottom / 100% 50% no-repeat;
+            mask: radial-gradient(circle 18px at 46% 0, transparent 17.5px, #000 18px) top / 100% 51% no-repeat,
+                  radial-gradient(circle 18px at 46% 100%, transparent 17.5px, #000 18px) bottom / 100% 50% no-repeat;
+  }
+  .cupon-izq { padding: 56px 48px; align-content: space-between; }
+  .cupon-der { padding: 56px 48px; border-left: 5px dotted var(--ground); }
+}
+
+/* Visitanos: the flower returns, cropped by the section */
+.visitanos { position: relative; overflow: hidden; display: grid; gap: 40px; padding-bottom: var(--gap); }
+.visitanos-flor { width: 120vw; max-width: none; aspect-ratio: 1; fill: var(--hibiscus); margin: 0 0 -40vw -30vw; order: 2; }
+.visitanos-texto { display: grid; gap: 28px; align-content: center; }
+.visitanos address { font-style: normal; display: grid; gap: 16px; }
+.direccion { font: 600 var(--s-lg)/1.25 var(--serif); }
+.horarios { margin: 0; display: grid; gap: 8px; }
+.horarios div { display: flex; justify-content: space-between; gap: 16px; max-width: 420px; }
+.horarios dt { color: var(--muted); }
+.horarios dd { margin: 0; font-weight: 600; }
+.resenas strong { font: 600 var(--s-lg)/1 var(--serif); color: var(--hibiscus); }
+@media (min-width: 900px) {
+  .visitanos { grid-template-columns: 8fr 4fr; min-height: 90svh; align-items: center; }
+  .visitanos-flor { order: 0; width: 130%; margin: 0 0 -45% -35%; align-self: end; }
+}
+
+/* Footer: the name built large */
+.pie-pagina { background: var(--leaf); color: #fff; padding: 48px var(--m) 32px; overflow: hidden; }
+.pie-marca { font: 600 var(--s-mark)/.8 var(--serif); letter-spacing: -0.05em; color: var(--blush); white-space: nowrap; margin-left: -0.04em; }
+.pie-columnas { display: grid; gap: 32px; margin-top: 56px; }
+.pie-columnas ul { display: grid; gap: 8px; }
+.pie-columnas a { text-decoration: none; }
+.pie-columnas a:hover { text-decoration: underline; }
+.creditos { margin-top: 48px; font-size: var(--s-sm); max-width: 90ch; color: var(--blush); }
+@media (min-width: 900px) { .pie-columnas { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* Entrances: only hidden when JS is running, so content never depends on it */
+.js .entra { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
+.js .entra.visto { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important; }
+  .js .entra { opacity: 1; transform: none; }
+}

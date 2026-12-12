@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hibiscus, casa de té y delicatessen en Don Torcuato</title>
+  <meta name="description" content="Tés en hebras, café, pastelería casera, almuerzos y una terraza en el rooftop. Ruta 202 1571, Don Torcuato. Todos los días de 8 a 20.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a4123f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-110 -110 220 220'%3E%3Cg fill='%23a4123f'%3E%3Cpath id='p' transform='rotate(-45)' d='M0 0H50A50 50 0 0 1 100 50A50 50 0 0 1 50 100A50 50 0 0 1 0 50Z'/%3E%3Cuse href='%23p' transform='rotate(72)'/%3E%3Cuse href='%23p' transform='rotate(144)'/%3E%3Cuse href='%23p' transform='rotate(216)'/%3E%3Cuse href='%23p' transform='rotate(288)'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Work+Sans:wght@400;600&display=swap">
+  <link rel="preload" as="image" href="img/hibisco-rojo.webp">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- The one motif: a five-petal hibiscus. Each petal is a square with three rounded corners. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="flor" viewBox="-110 -110 220 220">
+      <path id="petalo" transform="rotate(-45)" d="M0 0H50A50 50 0 0 1 100 50A50 50 0 0 1 50 100A50 50 0 0 1 0 50Z"/>
+      <use href="#petalo" transform="rotate(72)"/>
+      <use href="#petalo" transform="rotate(144)"/>
+      <use href="#petalo" transform="rotate(216)"/>
+      <use href="#petalo" transform="rotate(288)"/>
+    </symbol>
+  </svg>
+
+  <p class="aviso">Propuesta de diseño de <a href="#pie">Raudo Estudio</a> para Hibiscus. No es el sitio oficial.</p>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="Hibiscus, inicio">
+      <svg class="marca-flor" aria-hidden="true"><use href="#flor"/></svg>
+      <span>Hibiscus</span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#delicatessen">Delicatessen</a></li>
+        <li><a href="#terraza">Terraza</a></li>
+        <li><a href="#visitanos">Visitanos</a></li>
+      </ul>
+    </nav>
+    <a class="boton boton-chico" href="#reserva">Reservar</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-texto">
+        <h1 id="titulo">Casa de té y delicatessen en Don Torcuato</h1>
+        <p class="bajada">Tés en hebras, café, pastelería casera y almuerzos. Y arriba, una terraza para la merienda larga.</p>
+        <div class="acciones">
+          <a class="boton" href="#reserva">Reservar</a>
+          <a class="boton boton-claro" href="#carta">Ver la carta</a>
+        </div>
+        <dl class="datos">
+          <div><dt>Google</dt><dd>4,7 <span>con más de 900 reseñas</span></dd></div>
+          <div><dt>Abierto</dt><dd>8 a 20 <span>todos los días</span></dd></div>
+          <div><dt>Almuerzos</dt><dd>12 a 16 <span>menú y platos del día</span></dd></div>
+        </dl>
+        <svg class="hero-flor" aria-hidden="true"><use href="#flor"/></svg>
+      </div>
+      <div class="hero-foto">
+        <figure class="fundido" data-fundido>
+          <img src="img/hibisco-rojo.webp" width="1200" height="1500" alt="Flor de hibisco roja abierta entre hojas verdes" fetchpriority="high">
+          <img src="img/rosella-flor.webp" width="1200" height="1500" alt="Flor de rosella, el hibisco del que sale el té rojo, con gotas de lluvia" loading="lazy">
+          <img src="img/rosella-seca.webp" width="1200" height="1500" alt="Cálices secos de rosella, listos para infusionar" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="carta seccion" id="carta" aria-labelledby="carta-titulo">
+      <div class="cabeza">
+        <h2 id="carta-titulo">La carta</h2>
+        <p>Platos y precios de ejemplo para la propuesta. Se reemplazan por la carta real de Hibiscus.</p>
+      </div>
+
+      <div class="pestanas" role="tablist" aria-label="Categorías de la carta">
+        <button role="tab" id="tab-tes" aria-controls="panel-tes" aria-selected="true">Tés</button>
+        <button role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="false" tabindex="-1">Café</button>
+        <button role="tab" id="tab-pasteleria" aria-controls="panel-pasteleria" aria-selected="false" tabindex="-1">Pastelería</button>
+        <button role="tab" id="tab-almuerzos" aria-controls="panel-almuerzos" aria-selected="false" tabindex="-1">Almuerzos</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-tes" aria-labelledby="tab-tes" tabindex="0">
+        <h3>Tés en hebras <span>7 opciones, en tetera</span></h3>
+        <ul class="platos">
+          <li><p><b>Hibiscus y frutos rojos</b><span>$4.200</span></p><p>El de la casa. Rosella, frutilla y frambuesa. Rojo, ácido, sin teína.</p></li>
+          <li><p><b>Earl Grey</b><span>$3.900</span></p><p>Té negro con bergamota. Con leche o con una rodaja de limón.</p></li>
+          <li><p><b>Sencha</b><span>$3.900</span></p><p>Té verde japonés, liviano y vegetal. Se infusiona a 80 grados.</p></li>
+          <li><p><b>Chai especiado</b><span>$4.400</span></p><p>Té negro con canela, cardamomo y jengibre, servido con leche caliente.</p></li>
+          <li><p><b>Rooibos vainilla</b><span>$3.900</span></p><p>Sin teína y suave. Para la tarde o para los chicos.</p></li>
+          <li><p><b>Té helado de hibisco</b><span>$4.500</span></p><p>Rosella en frío con naranja y menta. En verano, en la terraza.</p></li>
+          <li><p><b>Tetera para dos</b><span>$7.800</span></p><p>Cualquier té de la carta en tetera grande, con dos tazas.</p></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-cafe" aria-labelledby="tab-cafe" tabindex="0">
+        <h3>Café <span>6 opciones</span></h3>
+        <ul class="platos">
+          <li><p><b>Espresso</b><span>$2.600</span></p><p>Corto e intenso. Doble por $3.400.</p></li>
+          <li><p><b>Cortado</b><span>$2.900</span></p><p>Espresso con un poco de leche espumada.</p></li>
+          <li><p><b>Café con leche</b><span>$3.400</span></p><p>En taza grande, para acompañar las medialunas.</p></li>
+          <li><p><b>Flat white</b><span>$3.900</span></p><p>Doble espresso con leche texturizada.</p></li>
+          <li><p><b>Capuchino</b><span>$3.900</span></p><p>Con espuma de leche y cacao amargo.</p></li>
+          <li><p><b>Café helado</b><span>$4.200</span></p><p>Espresso sobre hielo con leche fría.</p></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-pasteleria" aria-labelledby="tab-pasteleria" tabindex="0">
+        <h3>Pastelería casera <span>8 opciones</span></h3>
+        <ul class="platos">
+          <li><p><b>Merienda Hibiscus para dos</b><span>$19.800</span></p><p>Tetera para dos, scones con manteca y mermelada y dos porciones de torta.</p></li>
+          <li><p><b>Scones</b><span>$3.800</span></p><p>Dos scones tibios con manteca y mermelada de frutos rojos.</p></li>
+          <li><p><b>Torta de zanahoria</b><span>$5.200</span></p><p>Con nueces y frosting de queso crema.</p></li>
+          <li><p><b>Lemon pie</b><span>$5.200</span></p><p>Masa sablée, crema de limón y merengue tostado.</p></li>
+          <li><p><b>Cheesecake de frutos rojos</b><span>$5.600</span></p><p>Base de galletita y coulis de frambuesa.</p></li>
+          <li><p><b>Alfajores de maicena</b><span>$3.300</span></p><p>Tres, con dulce de leche y coco rallado.</p></li>
+          <li><p><b>Medialunas de manteca</b><span>$2.400</span></p><p>Dos, recién horneadas a la mañana.</p></li>
+          <li><p><b>Budín de limón y amapola</b><span>$3.200</span></p><p>Porción con glaseado de limón.</p></li>
+        </ul>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-almuerzos" aria-labelledby="tab-almuerzos" tabindex="0">
+        <h3>Almuerzos <span>de 12 a 16</span></h3>
+        <ul class="platos">
+          <li><p><b>Menú del día</b><span>$14.500</span></p><p>Plato del día, bebida y postre. Preguntá qué hay hoy.</p></li>
+          <li><p><b>Quiche de puerros</b><span>$9.800</span></p><p>Con ensalada de hojas verdes.</p></li>
+          <li><p><b>Hojas, pera y queso azul</b><span>$10.500</span></p><p>Con nueces y vinagreta de miel.</p></li>
+          <li><p><b>Sándwich de pollo y palta</b><span>$11.200</span></p><p>En pan de masa madre, con papas rústicas.</p></li>
+          <li><p><b>Tarta de calabaza</b><span>$9.800</span></p><p>Con queso de cabra y cebolla caramelizada.</p></li>
+          <li><p><b>Wok de vegetales</b><span>$10.900</span></p><p>Con arroz yamaní y semillas tostadas.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="deli seccion" id="delicatessen" aria-labelledby="deli-titulo">
+      <div class="deli-foto">
+        <img src="img/taza-frambuesas.webp" width="1000" height="1000" alt="Taza blanca llena de frambuesas sobre una mesa de madera clara" loading="lazy">
+      </div>
+      <div class="deli-texto">
+        <h2 id="deli-titulo">Delicatessen para llevar</h2>
+        <p class="bajada">Lo que servimos en la mesa, también para tu casa. Encargalo por WhatsApp y lo pasás a buscar.</p>
+        <ul class="catalogo">
+          <li><p><b>Blend Hibiscus</b> <span>lata de 100 g</span></p><strong>$6.500</strong><a class="encargar" href="tel:+541127577535" data-wa="Hola Hibiscus, quiero encargar un Blend Hibiscus de 100 g.">Encargar</a></li>
+          <li><p><b>Earl Grey</b> <span>lata de 100 g</span></p><strong>$5.900</strong><a class="encargar" href="tel:+541127577535" data-wa="Hola Hibiscus, quiero encargar un Earl Grey de 100 g.">Encargar</a></li>
+          <li><p><b>Sencha</b> <span>lata de 100 g</span></p><strong>$5.900</strong><a class="encargar" href="tel:+541127577535" data-wa="Hola Hibiscus, quiero encargar un Sencha de 100 g.">Encargar</a></li>
+          <li><p><b>Mermelada de frutos rojos</b> <span>frasco de 350 g</span></p><strong>$4.800</strong><a class="encargar" href="tel:+541127577535" data-wa="Hola Hibiscus, quiero encargar una mermelada de frutos rojos.">Encargar</a></li>
+          <li><p><b>Dulce de leche artesanal</b> <span>frasco de 450 g</span></p><strong>$5.200</strong><a class="encargar" href="tel:+541127577535" data-wa="Hola Hibiscus, quiero encargar un dulce de leche artesanal.">Encargar</a></li>
+          <li><p><b>Budín de limón entero</b> <span>para 8 porciones</span></p><strong>$12.500</strong><a class="encargar" href="tel:+541127577535" data-wa="Hola Hibiscus, quiero encargar un budín de limón entero.">Encargar</a></li>
+          <li><p><b>Caja para regalar</b> <span>dos tés, mermelada y taza</span></p><strong>$24.000</strong><a class="encargar" href="tel:+541127577535" data-wa="Hola Hibiscus, quiero encargar una caja para regalar.">Encargar</a></li>
+        </ul>
+        <p class="nota">Productos y precios de ejemplo.</p>
+      </div>
+    </section>
+
+    <section class="terraza seccion" id="terraza" aria-labelledby="terraza-titulo">
+      <div class="cabeza">
+        <h2 id="terraza-titulo">La terraza del rooftop</h2>
+        <p>Arriba de la casa, al aire libre. Para meriendas sin apuro, cumpleaños chicos y grupos. Pedí lugar por WhatsApp y te decimos qué día hay.</p>
+        <a class="boton" href="tel:+541127577535" data-wa="Hola Hibiscus, quería pedir lugar en la terraza para">Pedir lugar en la terraza</a>
+      </div>
+      <ul class="mosaico">
+        <li class="tile t1"><span class="palabra">Meriendas</span><span class="pie">sin apuro, hasta las 20</span></li>
+        <li class="tile foto"><img src="img/balcon.webp" width="800" height="800" alt="Mesa chica con un florero sobre un balcón con baranda" loading="lazy"></li>
+        <li class="tile t2"><span class="palabra">Cumpleaños</span><span class="pie">chicos, con torta de la casa</span></li>
+        <li class="tile t3"><svg aria-hidden="true"><use href="#flor"/></svg><span class="pie">al aire libre</span></li>
+        <li class="tile foto"><img src="img/mesa-ventanal.webp" width="800" height="800" alt="Mesa de madera con sillas blancas junto a un ventanal" loading="lazy"></li>
+        <li class="tile t4"><span class="palabra">Grupos</span><span class="pie">avisanos cuántos son</span></li>
+        <li class="tile t2"><span class="palabra">8 a 20</span><span class="pie">todos los días</span></li>
+        <li class="tile foto"><img src="img/rosella-seca-cuadrada.webp" width="800" height="800" alt="Cálices secos de rosella de color bordó" loading="lazy"></li>
+      </ul>
+    </section>
+
+    <section class="reserva seccion" id="reserva" aria-labelledby="reserva-titulo">
+      <form class="cupon" id="form-reserva" novalidate>
+        <div class="cupon-izq">
+          <h2 id="reserva-titulo">Reservá tu mesa</h2>
+          <p>Completá los datos y se abre WhatsApp con el mensaje escrito. Te confirmamos por ahí.</p>
+          <p class="mensaje" aria-live="polite"><span>Tu mensaje</span><output id="vista-mensaje" for="nombre personas dia horario">Hola Hibiscus, quiero reservar una mesa.</output></p>
+        </div>
+        <div class="cupon-der">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+          <div class="dos">
+            <div>
+              <label for="personas">Personas</label>
+              <select id="personas" name="personas" required>
+                <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="más de 8">Más de 8</option>
+              </select>
+            </div>
+            <div>
+              <label for="horario">Horario</label>
+              <select id="horario" name="horario" required></select>
+            </div>
+          </div>
+          <label for="dia">Día</label>
+          <input id="dia" name="dia" type="date" required>
+          <fieldset>
+            <legend>Dónde</legend>
+            <label class="opcion"><input type="radio" name="lugar" value="el salón" checked> Salón</label>
+            <label class="opcion"><input type="radio" name="lugar" value="la terraza"> Terraza</label>
+          </fieldset>
+          <p class="error" id="error" role="alert"></p>
+          <button class="boton enviar" type="submit">Enviar por WhatsApp</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="visitanos seccion" id="visitanos" aria-labelledby="visitanos-titulo">
+      <svg class="visitanos-flor" aria-hidden="true"><use href="#flor"/></svg>
+      <div class="visitanos-texto">
+        <h2 id="visitanos-titulo">Visitanos</h2>
+        <address>
+          <p class="direccion">Ruta 202 1571<br>Don Torcuato, Buenos Aires</p>
+          <p><a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Hibiscus+Ruta+202+1571+Don+Torcuato" target="_blank" rel="noopener">Cómo llegar</a></p>
+          <p>Teléfono <a href="tel:+541127577535">011 2757-7535</a></p>
+        </address>
+        <dl class="horarios">
+          <div><dt>Todos los días</dt><dd>8 a 20</dd></div>
+          <div><dt>Almuerzos</dt><dd>12 a 16</dd></div>
+          <div><dt>Terraza</dt><dd>según el clima</dd></div>
+        </dl>
+        <p class="resenas"><strong>4,7 en Google</strong> con más de 900 reseñas. <a href="https://www.google.com/maps/search/?api=1&amp;query=Hibiscus+casa+de+t%C3%A9+Don+Torcuato" target="_blank" rel="noopener">Leer las reseñas</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina" id="pie">
+    <p class="pie-marca" aria-hidden="true">Hibiscus</p>
+    <div class="pie-columnas">
+      <ul>
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#delicatessen">Delicatessen</a></li>
+        <li><a href="#terraza">Terraza</a></li>
+        <li><a href="#reserva">Reservar</a></li>
+      </ul>
+      <p>Hibiscus, casa de té y delicatessen<br>Ruta 202 1571, Don Torcuato<br>Todos los días de 8 a 20</p>
+      <p>Propuesta de diseño de Raudo Estudio. No es el sitio oficial de Hibiscus.</p>
+    </div>
+    <p class="creditos">Fotos provisorias: hibisco rojo de Forest y Kim Starr (CC BY 3.0); flor de rosella en Capioví, Misiones, de Horacio Cambeiro (CC BY-SA 3.0); rosella seca de Popperipopp (CC BY 3.0), vía Wikimedia Commons. Mesa, balcón y taza de Breather, Dominik Martin y Glen Carrie, vía Unsplash.</p>
+  </footer>
+</body>
+</html>
