@@ -120,7 +120,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .datos dt { font-size: var(--s-sm); color: var(--muted); }
 .datos dd { margin: 0; font: 600 var(--s-lg)/1.1 var(--serif); }
 .datos dd span { display: block; font: 400 var(--s-sm)/1.4 var(--sans); color: var(--ink); margin-top: 4px; }
-.hero-flor { width: 58%; height: auto; aspect-ratio: 1; fill: var(--hibiscus); margin: auto -14% -24% auto; flex-shrink: 0; }
+.hero-flor { width: 40%; max-width: 440px; height: auto; aspect-ratio: 1; fill: var(--hibiscus); margin: auto 0 24px auto; flex-shrink: 0; }
 
 @media (min-width: 900px) {
   .hero { grid-template-columns: 7fr 5fr; min-height: calc(100svh - 110px); }
@@ -128,7 +128,7 @@ ul { list-style: none; margin: 0; padding: 0; }
   .hero-foto { order: 0; }
   .fundido { position: sticky; top: 72px; height: calc(100svh - 120px); max-height: none; aspect-ratio: auto; border-radius: 50% 50% 50% 0 / 40% 40% 40% 0; }
   .hero-texto { padding: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 64px) 0; justify-content: flex-start; }
-  .hero-flor { width: 64%; margin-bottom: -22%; }
+  .hero-flor { width: 46%; margin-bottom: clamp(32px, 4vw, 64px); }
 }
 
 /* Sections */
@@ -259,7 +259,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 /* Visitanos: the flower returns, cropped by the section */
 .visitanos { position: relative; overflow: hidden; display: grid; gap: 40px; padding-bottom: var(--gap); }
-.visitanos-flor { width: 92vw; max-width: none; aspect-ratio: 1; fill: var(--hibiscus); margin: 0 0 -46vw -24vw; order: 2; }
+.visitanos-flor { width: 72%; max-width: 640px; height: auto; aspect-ratio: 1; fill: var(--hibiscus); margin: 0 auto; order: 2; }
 .visitanos-texto { display: grid; gap: 28px; align-content: center; }
 .visitanos address { font-style: normal; display: grid; gap: 16px; }
 .direccion { font: 600 var(--s-lg)/1.25 var(--serif); }
@@ -270,7 +270,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .resenas strong { font: 600 var(--s-lg)/1 var(--serif); color: var(--hibiscus); }
 @media (min-width: 900px) {
   .visitanos { grid-template-columns: 8fr 4fr; min-height: 90svh; align-items: center; }
-  .visitanos-flor { order: 0; width: 130%; margin: 0 0 -45% -35%; align-self: end; }
+  .visitanos-flor { order: 0; width: 80%; margin: 0 auto; }
 }
 
 /* Footer: the name built large */
