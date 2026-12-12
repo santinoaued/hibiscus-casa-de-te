@@ -1,0 +1,232 @@
+---
+import { Image } from 'astro:assets';
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource/work-sans/latin-400.css';
+import '@fontsource/work-sans/latin-600.css';
+import '../styles/global.css';
+import { CARTA, DELI } from '../data/carta';
+import { SITE, WHATSAPP, waLink } from '../data/site';
+import hibiscoRojo from '../assets/hibisco-rojo.webp';
+import rosellaFlor from '../assets/rosella-flor.webp';
+import rosellaSeca from '../assets/rosella-seca.webp';
+import rosellaSecaCuadrada from '../assets/rosella-seca-cuadrada.webp';
+import tazaFrambuesas from '../assets/taza-frambuesas.webp';
+import balcon from '../assets/balcon.webp';
+import mesaVentanal from '../assets/mesa-ventanal.webp';
+
+const base = import.meta.env.BASE_URL;
+const heroSizes = '(min-width: 900px) 42vw, 100vw';
+const tileSizes = '(min-width: 900px) 25vw, 50vw';
+const terrazaWa = waLink('Hola Hibiscus, quería pedir lugar en la terraza para');
+---
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hibiscus, casa de té y delicatessen en Don Torcuato</title>
+  <meta name="description" content="Tés en hebras, café, pastelería casera, almuerzos y una terraza en el rooftop. Ruta 202 1571, Don Torcuato. Todos los días de 8 a 20.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#a4123f">
+  <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml">
+  <script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <!-- The one motif: a five-petal hibiscus. Each petal is a square with three rounded corners. -->
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="flor" viewBox="-110 -110 220 220">
+      <path id="petalo" transform="rotate(-45)" d="M0 0H50A50 50 0 0 1 100 50A50 50 0 0 1 50 100A50 50 0 0 1 0 50Z"/>
+      <use href="#petalo" transform="rotate(72)"/>
+      <use href="#petalo" transform="rotate(144)"/>
+      <use href="#petalo" transform="rotate(216)"/>
+      <use href="#petalo" transform="rotate(288)"/>
+    </symbol>
+  </svg>
+
+  <p class="aviso">Propuesta de <a href="#pie">Raudo Estudio</a>, no es el sitio oficial.</p>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="Hibiscus, inicio">
+      <svg class="marca-flor" aria-hidden="true"><use href="#flor"/></svg>
+      <span>Hibiscus</span>
+    </a>
+    <nav aria-label="Secciones">
+      <ul>
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#delicatessen">Delicatessen</a></li>
+        <li><a href="#terraza">Terraza</a></li>
+        <li><a href="#visitanos">Visitanos</a></li>
+      </ul>
+    </nav>
+    <a class="boton boton-chico" href="#reserva">Reservar</a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="hero-texto">
+        <h1 id="titulo">Casa de té y delicatessen en Don Torcuato</h1>
+        <p class="bajada">Tés en hebras, café, pastelería casera y almuerzos. Y arriba, una terraza para la merienda larga.</p>
+        <div class="acciones">
+          <a class="boton" href="#reserva">Reservar</a>
+          <a class="boton boton-claro" href="#carta">Ver la carta</a>
+        </div>
+        <dl class="datos">
+          <div><dt>Google</dt><dd>4,7 <span>más de 900 reseñas</span></dd></div>
+          <div><dt>Abierto</dt><dd>8 a 20 <span>todos los días</span></dd></div>
+          <div><dt>Almuerzos</dt><dd>12 a 16 <span>menú del día</span></dd></div>
+        </dl>
+        <svg class="hero-flor" aria-hidden="true"><use href="#flor"/></svg>
+      </div>
+      <div class="hero-foto">
+        <figure class="fundido" data-fundido>
+          <Image src={hibiscoRojo} widths={[480, 800, 1200]} sizes={heroSizes} alt="Flor de hibisco roja abierta entre hojas verdes" loading="eager" fetchpriority="high" />
+          <Image src={rosellaFlor} widths={[480, 800, 1200]} sizes={heroSizes} alt="Flor de rosella, el hibisco del que sale el té rojo, con gotas de lluvia" />
+          <Image src={rosellaSeca} widths={[480, 800, 1200]} sizes={heroSizes} alt="Cálices secos de rosella, listos para infusionar" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="carta seccion" id="carta" aria-labelledby="carta-titulo">
+      <div class="cabeza">
+        <h2 id="carta-titulo">La carta</h2>
+        <p>Platos y precios de ejemplo para la propuesta. Se reemplazan por la carta real de Hibiscus.</p>
+      </div>
+
+      <div class="pestanas" role="tablist" aria-label="Categorías de la carta">
+        {CARTA.map((c, i) => (
+          <button role="tab" id={`tab-${c.id}`} aria-controls={`panel-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : -1}>{c.tab}</button>
+        ))}
+      </div>
+
+      {CARTA.map((c) => (
+        <div class="panel" role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} tabindex="0">
+          <h3>{c.title} <span>{c.note}</span></h3>
+          <ul class="platos">
+            {c.items.map((p) => (
+              <li><p><b>{p.name}</b><span>{p.price}</span></p><p>{p.text}</p></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="deli seccion" id="delicatessen" aria-labelledby="deli-titulo">
+      <div class="deli-foto">
+        <Image src={tazaFrambuesas} widths={[400, 700, 1000]} sizes="(min-width: 900px) 40vw, 100vw" alt="Taza blanca llena de frambuesas sobre una mesa de madera clara" />
+      </div>
+      <div class="deli-texto">
+        <h2 id="deli-titulo">Delicatessen para llevar</h2>
+        <p class="bajada">Lo que servimos en la mesa, también para tu casa. Encargalo por WhatsApp y lo pasás a buscar.</p>
+        <ul class="catalogo">
+          {DELI.map((d) => (
+            <li>
+              <p><b>{d.name}</b> <span>{d.size}</span></p>
+              <strong>{d.price}</strong>
+              <a class="encargar" href={waLink(`Hola Hibiscus, quiero encargar ${d.order}.`)} target="_blank" rel="noopener" aria-label={`Encargar ${d.name} por WhatsApp`}>Encargar</a>
+            </li>
+          ))}
+        </ul>
+        <p class="nota">Productos y precios de ejemplo.</p>
+      </div>
+    </section>
+
+    <section class="terraza seccion" id="terraza" aria-labelledby="terraza-titulo">
+      <div class="cabeza">
+        <h2 id="terraza-titulo">La terraza del rooftop</h2>
+        <p>Arriba de la casa, al aire libre. Para meriendas sin apuro, cumpleaños chicos y grupos. Pedí lugar por WhatsApp y te decimos qué día hay.</p>
+        <a class="boton" href={terrazaWa} target="_blank" rel="noopener">Pedir lugar en la terraza</a>
+      </div>
+      <ul class="mosaico">
+        <li class="tile t1"><span class="palabra">Meriendas</span><span class="pie">sin apuro, hasta las 20</span></li>
+        <li class="tile foto"><Image src={balcon} widths={[400, 800]} sizes={tileSizes} alt="Mesa chica con un florero sobre un balcón con baranda" /></li>
+        <li class="tile t2"><span class="palabra">Cumpleaños</span><span class="pie">chicos, con torta de la casa</span></li>
+        <li class="tile t3"><svg aria-hidden="true"><use href="#flor"/></svg><span class="pie">al aire libre</span></li>
+        <li class="tile foto"><Image src={mesaVentanal} widths={[400, 800]} sizes={tileSizes} alt="Mesa de madera con sillas blancas junto a un ventanal" /></li>
+        <li class="tile t4"><span class="palabra">Grupos</span><span class="pie">avisanos cuántos son</span></li>
+        <li class="tile t2"><span class="palabra">8 a 20</span><span class="pie">todos los días</span></li>
+        <li class="tile foto"><Image src={rosellaSecaCuadrada} widths={[400, 800]} sizes={tileSizes} alt="Cálices secos de rosella de color bordó" /></li>
+      </ul>
+    </section>
+
+    <section class="reserva seccion" id="reserva" aria-labelledby="reserva-titulo">
+      <form class="cupon" id="form-reserva" data-whatsapp={WHATSAPP} novalidate>
+        <div class="cupon-izq">
+          <h2 id="reserva-titulo">Reservá tu mesa</h2>
+          <p>Completá los datos y se abre WhatsApp con el mensaje escrito. Te confirmamos por ahí.</p>
+          <p class="mensaje" aria-live="polite"><span>Tu mensaje</span><output id="vista-mensaje" for="nombre personas dia horario">Hola Hibiscus, quiero reservar una mesa.</output></p>
+        </div>
+        <div class="cupon-der">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre">
+          <div class="dos">
+            <div>
+              <label for="personas">Personas</label>
+              <select id="personas" name="personas" required>
+                {['1', '2', '3', '4', '5', '6', '7', '8'].map((n) => <option selected={n === '2'}>{n}</option>)}
+                <option value="más de 8">Más de 8</option>
+              </select>
+            </div>
+            <div>
+              <label for="horario">Horario</label>
+              <select id="horario" name="horario" required></select>
+            </div>
+          </div>
+          <label for="dia">Día</label>
+          <input id="dia" name="dia" type="date" required>
+          <fieldset>
+            <legend>Dónde</legend>
+            <label class="opcion"><input type="radio" name="lugar" value="el salón" checked> Salón</label>
+            <label class="opcion"><input type="radio" name="lugar" value="la terraza"> Terraza</label>
+          </fieldset>
+          <p class="error" id="error" role="alert"></p>
+          <button class="boton enviar" type="submit">Enviar por WhatsApp</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="visitanos seccion" id="visitanos" aria-labelledby="visitanos-titulo">
+      <svg class="visitanos-flor" aria-hidden="true"><use href="#flor"/></svg>
+      <div class="visitanos-texto">
+        <h2 id="visitanos-titulo">Visitanos</h2>
+        <address>
+          <p class="direccion">{SITE.address}<br>{SITE.city}</p>
+          <p><a class="boton" href={SITE.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a></p>
+          <p>Teléfono <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+        </address>
+        <dl class="horarios">
+          <div><dt>Todos los días</dt><dd>8 a 20</dd></div>
+          <div><dt>Almuerzos</dt><dd>12 a 16</dd></div>
+          <div><dt>Terraza</dt><dd>según el clima</dd></div>
+        </dl>
+        <p class="resenas"><strong>4,7 en Google</strong> con más de 900 reseñas. <a href={SITE.reviewsUrl} target="_blank" rel="noopener">Leer las reseñas</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina" id="pie">
+    <p class="pie-marca" aria-hidden="true">Hibiscus</p>
+    <div class="pie-columnas">
+      <ul>
+        <li><a href="#carta">Carta</a></li>
+        <li><a href="#delicatessen">Delicatessen</a></li>
+        <li><a href="#terraza">Terraza</a></li>
+        <li><a href="#reserva">Reservar</a></li>
+      </ul>
+      <p>Hibiscus, casa de té y delicatessen<br>{SITE.address}, Don Torcuato<br>Todos los días de 8 a 20</p>
+      <p>Propuesta de diseño de Raudo Estudio. No es el sitio oficial de Hibiscus.</p>
+    </div>
+    <p class="creditos">Fotos provisorias: hibisco rojo de Forest y Kim Starr (CC BY 3.0); flor de rosella en Capioví, Misiones, de Horacio Cambeiro (CC BY-SA 3.0); rosella seca de Popperipopp (CC BY 3.0), vía Wikimedia Commons. Mesa, balcón y taza de Breather, Dominik Martin y Glen Carrie, vía Unsplash.</p>
+  </footer>
+
+  <!-- Phones: the two things people come for, within reach of the thumb. -->
+  <nav class="barra-movil" aria-label="Accesos rápidos">
+    <a href="#carta">Carta</a>
+    <a class="boton" href="#reserva">Reservar</a>
+    <a href={SITE.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a>
+  </nav>
+
+  <script>
+    import '../scripts/main.js';
+  </script>
+</body>
+</html>

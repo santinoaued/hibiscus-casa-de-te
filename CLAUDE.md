@@ -1,11 +1,19 @@
 # Hibiscus Casa de Té (propuesta de Raudo Estudio)
 
-Sitio estático de una página, sin frameworks ni build.
+Sitio de una página en Astro 7, salida estática. Demo en GitHub Pages: https://santinoaued.github.io/hibiscus-casa-de-te/
 
-- `index.html`, `css/styles.css`, `js/main.js`. Imágenes en `img/` (WebP), créditos en `img/CREDITOS.md` y en el pie de la página.
-- Preview: `npm run dev` (o `node server.mjs`) sirve en http://localhost:4332 y recarga el navegador al guardar. Sin dependencias, Node 20.11+.
-- El número de WhatsApp está en una sola constante, `WHATSAPP` al principio de `js/main.js`. Los enlaces con `data-wa` caen a `tel:` sin JS y se convierten en enlaces de WhatsApp con el mensaje escrito.
-- Diseño: un solo motivo, la flor de hibisco de cinco pétalos (`<symbol id="flor">`). Cada pétalo es un cuadrado con tres esquinas redondeadas; la misma forma es `--petal` en CSS (máscara de fotos, viñetas de la carta). Botones redondos, nada de sombras, degradés ni líneas finas.
-- Tipografías: Fraunces (títulos) y Work Sans (texto) desde Google Fonts. Cinco tamaños en `:root`.
-- Sin JS el contenido se ve completo: las pestañas muestran todos los paneles y las animaciones de entrada solo se aplican con la clase `.js`.
-- El inspector de taste-skill (`inspect.mjs`) se cuelga en `Page.captureScreenshot` con esta página en este equipo; la revisión se hizo con capturas del navegador a 1440, 768 y 375.
+- `src/pages/index.astro` es toda la página. Los datos están en `src/data/`: la carta y la delicatessen en `carta.ts`, y teléfono, dirección y WhatsApp en `site.ts`.
+- `src/styles/global.css` tiene todo el CSS. `src/scripts/main.js` tiene las pestañas, el fundido del hero, el formulario de reserva y las animaciones de entrada.
+- Las imágenes están en `src/assets/` y se sirven con `<Image>` de `astro:assets`, que genera el srcset. Los créditos están en `src/assets/CREDITOS.md` y en el pie de la página.
+- Tipografías alojadas en el sitio con Fontsource: `@fontsource-variable/fraunces/opsz.css` (familia "Fraunces Variable") y Work Sans 400/600.
+- WhatsApp: la constante `WHATSAPP` está en `src/data/site.ts`. Los enlaces se arman en el build. El formulario recibe el número por `data-whatsapp`.
+- `base` y `site` salen de `BASE_PATH` y `PUBLIC_SITE_URL`. El workflow `.github/workflows/deploy.yml` los fija para Pages. Para un build local con base desde Git Bash hay que usar PowerShell, porque Git Bash convierte `/hibiscus-casa-de-te/` en una ruta de Windows.
+- Dev: `npm run dev` en el puerto 4332.
+- Diseño:
+  - Un solo motivo: la flor de cinco pétalos (`<symbol id="flor">`). La misma forma es `--petal` en CSS.
+  - Botones redondos. Nada de sombras, degradés ni líneas finas.
+- Celulares (hasta 760px):
+  - La barra superior no es fija y las acciones van a `.barra-movil`, abajo.
+  - Las pestañas de la carta van en una sola fila con desplazamiento lateral.
+- Sin JS el contenido se ve completo: todas las pestañas visibles y sin animaciones de entrada (dependen de la clase `.js`).
+- El inspector de taste-skill (`inspect.mjs`) se cuelga en `Page.captureScreenshot` en este equipo. La revisión se hace con capturas del navegador.

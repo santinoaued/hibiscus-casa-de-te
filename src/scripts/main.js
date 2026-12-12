@@ -1,14 +1,7 @@
-// TODO: confirm Hibiscus' WhatsApp number. This is the landline in mobile format and may not have WhatsApp.
-const WHATSAPP = '5491127577535';
+// The number comes from src/data/site.ts through the form's data-whatsapp attribute.
+const WHATSAPP = document.getElementById('form-reserva')?.dataset.whatsapp;
 const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Links that fall back to a phone call without JS become WhatsApp links with the message written.
-for (const a of document.querySelectorAll('[data-wa]')) {
-  a.href = waLink(a.dataset.wa);
-  a.target = '_blank';
-  a.rel = 'noopener';
-}
 
 // Menu tabs (all panels stay visible without JS).
 const tabs = [...document.querySelectorAll('[role="tab"]')];
